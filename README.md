@@ -2,6 +2,14 @@
 
 EziDiary는 macOS와 Windows용 로컬 일기·메모 앱입니다. 날짜별 일기, 자유 메모, 마크다운 미리보기, 태그·카테고리 검색, 기분 기록, 테마, 앱 잠금, 한국어·영어·베트남어를 지원합니다.
 
+## 5년 다이어리 《같은 날, 다섯 해》
+
+5년 다이어리는 **같은 날짜의 기록을 5년 동안 한 페이지에 쌓아 비교할 수 있는 일기장**으로, 하루 분량이 짧아 기록 입문자도 부담 없이 쓰기 좋습니다.
+
+- [4페이지 샘플 PDF](five-year-diary/five-year-diary-sample.pdf)
+- [전체 A5 인쇄용 PDF](five-year-diary/five-year-diary.pdf)
+- [인쇄용 HTML](five-year-diary/five-year-diary.html)
+
 ## 개발 실행
 
 Node.js 24 LTS가 필요합니다. macOS에서 [Homebrew](https://brew.sh/)를 설치한 다음 아래 명령을 실행하세요.
