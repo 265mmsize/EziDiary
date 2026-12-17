@@ -1,0 +1,49 @@
+{
+  "name": "ezidiary",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A local diary and notebook",
+  "author": "EziDiary",
+  "main": "dist-electron/electron/main.js",
+  "engines": { "node": "^24.0.0" },
+  "scripts": {
+    "dev": "node scripts/dev.cjs",
+    "compile": "tsc -p tsconfig.electron.json && tsc --noEmit && vite build",
+    "build": "npm run compile && electron-builder",
+    "build:mac": "npm run compile && electron-builder --mac",
+    "build:win": "npm run compile && electron-builder --win",
+    "postinstall": "electron-builder install-app-deps"
+  },
+  "dependencies": {
+    "better-sqlite3": "^12.6.2",
+    "lucide-react": "^0.468.0",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "react-markdown": "^10.1.0",
+    "remark-gfm": "^4.0.1"
+  },
+  "devDependencies": {
+    "@types/better-sqlite3": "^7.6.13",
+    "@types/node": "^24.10.1",
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "@vitejs/plugin-react": "^5.1.1",
+    "electron": "^42.0.0",
+    "electron-builder": "^26.9.0",
+    "typescript": "~5.9.3",
+    "vite": "^7.3.0"
+  },
+  "build": {
+    "appId": "app.ezidiary.desktop",
+    "productName": "EziDiary",
+    "directories": { "output": "release" },
+    "files": ["dist/**/*", "dist-electron/**/*", "package.json"],
+    "asarUnpack": ["**/*.node"],
+    "mac": {
+      "category": "public.app-category.productivity",
+      "target": ["dmg", "zip"]
+    },
+    "win": { "target": ["nsis"] },
+    "nsis": { "oneClick": false, "allowToChangeInstallationDirectory": true }
+  }
+}
