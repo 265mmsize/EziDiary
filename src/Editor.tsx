@@ -1,7 +1,6 @@
 import { BookOpen, Code2, Eye, FileText, Hash, PencilLine, Save, Trash2 } from 'lucide-react';
 import { useState } from 'react';
-import ReactMarkdown from 'react-markdown';
-import remarkGfm from 'remark-gfm';
+import Markdown from './Markdown';
 import { moods } from '../shared/model';
 import type { Draft } from '../shared/model';
 import type { Messages } from './i18n';
@@ -71,10 +70,7 @@ export default function Editor({ editing, update, heading, t, dirty, busy, today
           <span className="markdown-label" title={t.editorHint}><Code2 size={15} />{t.markdown}</span>
         </div>
         {preview ? <div className="markdown-body">
-          {draft.content.trim() ? <ReactMarkdown remarkPlugins={[remarkGfm]} skipHtml
-            components={{ a: ({ children }) => <span className="md-link">{children}</span>, img: ({ alt }) => alt ? <span>{alt}</span> : null }}>
-            {draft.content}
-          </ReactMarkdown> : <p className="muted">{t.emptyPreview}</p>}
+          {draft.content.trim() ? <Markdown content={draft.content} /> : <p className="muted">{t.emptyPreview}</p>}
         </div> : <textarea aria-label={t.content} maxLength={500_000}
           placeholder={diary ? t.diaryBody : t.memoBody} value={draft.content}
           onChange={(event) => change({ content: event.target.value })} />}

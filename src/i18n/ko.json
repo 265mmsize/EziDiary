@@ -30,5 +30,13 @@
   "loading": "불러오는 중…", "retry": "다시 시도", "close": "닫기", "openSidebar": "목록 열기",
   "editorHint": "제목·목록·체크박스 등을 마크다운으로 작성할 수 있어요.",
   "local": "이 기기에 저장", "diarySubtitle": "하루의 이야기를 남겨보세요.", "memoSubtitle": "생각과 할 일을 한곳에 모아보세요.",
-  "keepEditing": "앱에 남기"
+  "keepEditing": "앱에 남기",
+  "fiveYears": "5년 다이어리",
+  "fiveYearsHint": "같은 날짜에 남긴 기록을 5년치까지 한눈에 비교하세요.",
+  "month": "월",
+  "day": "일",
+  "firstYear": "시작 연도",
+  "emptyYear": "아직 기록이 없어요.",
+  "leapDayHint": "윤년에만 기록할 수 있어요.",
+  "noLeapDay": "이 해에는 2월 29일이 없어요."
 }

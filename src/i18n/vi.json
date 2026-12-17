@@ -30,5 +30,13 @@
   "loading": "Đang tải…", "retry": "Thử lại", "close": "Đóng", "openSidebar": "Mở danh sách",
   "editorHint": "Dùng Markdown để định dạng tiêu đề, danh sách và ô đánh dấu.",
   "local": "Lưu trên thiết bị này", "diarySubtitle": "Ghi lại câu chuyện mỗi ngày.", "memoSubtitle": "Lưu suy nghĩ và việc cần làm ở cùng một nơi.",
-  "keepEditing": "Tiếp tục chỉnh sửa"
+  "keepEditing": "Tiếp tục chỉnh sửa",
+  "fiveYears": "Nhật ký 5 năm",
+  "fiveYearsHint": "So sánh ghi chép cùng ngày trong tối đa năm năm.",
+  "month": "Tháng",
+  "day": "Ngày",
+  "firstYear": "Năm bắt đầu",
+  "emptyYear": "Chưa có ghi chép.",
+  "leapDayHint": "Chỉ có thể ghi vào ngày 29 tháng 2 trong năm nhuận.",
+  "noLeapDay": "Năm này không có ngày 29 tháng 2."
 }

@@ -220,3 +220,21 @@ label input, select {
   .list-close { display: inline-grid; }
   .main-panel { padding-top: 20px; }
 }
+
+.five-controls { display: flex; flex-wrap: wrap; gap: 12px; margin: 18px 0 20px; }
+.five-controls label { min-width: 90px; }
+.five-controls input { width: 110px; }
+.five-paper { background: var(--surface); border: 1px solid var(--line); border-radius: 15px; box-shadow: var(--shadow); }
+.five-heading, .five-slot { padding: 13px 21px; }
+.five-heading { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 8px; }
+.five-heading h2 { font-size: 23px; letter-spacing: -.035em; }
+.five-heading p { color: var(--muted); font-size: 12px; }
+.five-slot { border-top: 1px solid var(--line); min-height: 82px; }
+.five-slot-header { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 3px; }
+.five-slot-header h3 { display: flex; align-items: center; gap: 7px; font-size: 16px; color: var(--accent); }
+.five-slot-header .button { min-height: 31px; padding: 4px 8px; font-size: 12px; }
+.five-slot .muted { font-size: 12px; line-height: 1.6; }
+.five-entry-title { font-weight: 700; overflow-wrap: anywhere; margin-top: 4px; }
+.five-slot .five-content { min-height: 0; margin: 0; padding: 3px 0 0; }
+.five-content p { white-space: pre-line; margin-bottom: .55em; }
+.five-slot .tag-row { margin-top: 4px; }

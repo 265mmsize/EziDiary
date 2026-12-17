@@ -1,18 +1,19 @@
-import { BookOpen, CalendarDays, Database, FileText, LockKeyhole, PanelLeft, Plus, Search, Settings2, X } from 'lucide-react';
+import { BookOpen, BookOpenText, CalendarDays, Database, FileText, LockKeyhole, PanelLeft, Plus, Search, Settings2, X } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import type { Draft, Entry, Preferences, Result, Status, Summary } from '../shared/model';
 import { dateKey, formatDay, fromKey, monthStart } from './dates';
 import { locales, messages } from './i18n';
 import Calendar from './Calendar';
+import FiveYears from './FiveYears';
 import Editor from './Editor';
 import type { Editing } from './Editor';
 import Settings, { LockScreen } from './Settings';
 
-type View = 'diary' | 'memo' | 'search' | 'settings';
+type View = 'diary' | 'fiveYears' | 'memo' | 'search' | 'settings';
 type Notice = { message: string; error?: boolean };
 
 const api = window.eziDiary;
-const views = { diary: BookOpen, memo: FileText, search: Search, settings: Settings2 };
+const views = { diary: BookOpen, fiveYears: BookOpenText, memo: FileText, search: Search, settings: Settings2 };
 
 function newDraft(kind: Draft['kind'], date: string | null = null): Editing {
   return { draft: { kind, date, title: '', content: '', category: '', tags: [], mood: null }, tagsText: '' };
@@ -27,6 +28,8 @@ function App() {
   const [status, setStatus] = useState<Status>();
   const [view, setView] = useState<View>('diary');
   const [day, setDay] = useState(today);
+  const [comparisonDay, setComparisonDay] = useState(today.slice(5));
+  const [firstYear, setFirstYear] = useState(() => new Date().getFullYear() - 4);
   const [month, setMonth] = useState(() => monthStart(new Date()));
   const [entries, setEntries] = useState<Summary[]>([]);
   const [results, setResults] = useState<Summary[]>([]);
@@ -176,6 +179,7 @@ function App() {
     void run(async () => {
       if (next === 'diary' && !await loadDay(day, entries)) return;
       if (next !== 'diary') setDocument(null);
+      if (next === 'fiveYears' && view === 'diary') setComparisonDay(day.slice(5));
       if (next === 'search') setSearchPending(Boolean(query.trim()));
       setView(next);
     });
@@ -373,6 +377,9 @@ function App() {
       {(view === 'diary' || view === 'memo') && <div className="mobile-bar">
         <button className="button secondary" onClick={() => setListOpen(!listOpen)} aria-expanded={listOpen}><PanelLeft size={17} />{t.openSidebar}</button>
       </div>}
+      {view === 'fiveYears' && <FiveYears firstYear={firstYear} monthDay={comparisonDay}
+        onFirstYear={setFirstYear} onMonthDay={setComparisonDay} onOpen={(date) => chooseDay(date, true)}
+        entries={entries} getEntry={api.get} locale={locale} t={t} />}
       {view === 'settings' && <Settings status={status} t={t} busy={busy} onPreferences={preferences} onPassword={changePassword}
         onLock={lock} onError={(message) => setNotice({ message, error: true })} />}
       {view === 'search' && <div className="page search-page">

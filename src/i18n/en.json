@@ -30,5 +30,13 @@
   "loading": "Loading…", "retry": "Retry", "close": "Close", "openSidebar": "Open list",
   "editorHint": "Use Markdown to format headings, lists, and checkboxes.",
   "local": "Stored on this device", "diarySubtitle": "A place to record your day.", "memoSubtitle": "Keep your thoughts and to-dos together.",
-  "keepEditing": "Keep editing"
+  "keepEditing": "Keep editing",
+  "fiveYears": "Five-year diary",
+  "fiveYearsHint": "Compare up to five years of entries for the same date.",
+  "month": "Month",
+  "day": "Day",
+  "firstYear": "First year",
+  "emptyYear": "No entry yet.",
+  "leapDayHint": "February 29 is available in leap years.",
+  "noLeapDay": "This year has no February 29."
 }

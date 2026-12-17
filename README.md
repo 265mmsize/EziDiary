@@ -6,6 +6,8 @@ EziDiary는 macOS와 Windows용 로컬 일기·메모 앱입니다. 날짜별 �
 
 5년 다이어리는 **같은 날짜의 기록을 5년 동안 한 페이지에 쌓아 비교할 수 있는 일기장**으로, 하루 분량이 짧아 기록 입문자도 부담 없이 쓰기 좋습니다.
 
+앱 메뉴에서 **5년 다이어리**를 열고 월·일과 시작 연도를 고르세요. 연도별 칸에서 기존 일기를 바로 읽거나 같은 날짜에 새 일기를 작성할 수 있습니다.
+
 - [4페이지 샘플 PDF](five-year-diary/five-year-diary-sample.pdf)
 - [전체 A5 인쇄용 PDF](five-year-diary/five-year-diary.pdf)
 - [인쇄용 HTML](five-year-diary/five-year-diary.html)
